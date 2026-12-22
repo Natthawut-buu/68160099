@@ -1,223 +1,127 @@
 <!DOCTYPE html>
-<html lang="th">
+<html>
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Workshop #HTML - FORM</title>
-    <style>
-        @import url("https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;700&display=swap");
+    <title>Workshop#CSS-JS</title>
+    <!-- meta -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous">
+    </script>
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <!-- custom css -->
+    <link rel="stylesheet" href="css/mycss.css" />
 
-        /* ชุดสี */
-        :root {
-            color-scheme: light;
-            --bg: #e8ede9;
-            --card: #ffffff;
-            --field: #f7f9f7;
-            --text: #26302c;
-            --line: #dae1dc;
-            --main: #4f6b5f;
-        }
-        @media (prefers-color-scheme: dark) {
-            :root {
-                color-scheme: dark;
-                --bg: #161a18;
-                --card: #1f2421;
-                --field: #272e2a;
-                --text: #eef2ef;
-                --line: #414c46;
-                --main: #a8c8b8;
-            }
-        }
-
-        * { box-sizing: border-box; }
-
-        /* จัดการ์ดให้อยู่กลางหน้าจอ */
-        body {
-            margin: 0;
-            min-height: 100vh;
-            padding: 16px;
-            display: flex;
-            justify-content: center;   /* กลางแนวนอน */
-            align-items: center;       /* กลางแนวตั้ง */
-            background: var(--bg);
-            color: var(--text);
-            font-family: "Anuphan", sans-serif;
-        }
-
-        .card {
-            width: 100%;
-            max-width: 720px;
-            background: var(--card);
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(30, 45, 38, 0.12);
-        }
-
-        header {
-            padding: 18px;
-            text-align: center;
-            color: #ffffff;
-            background: #4f6b5f;
-        }
-        h1 { margin: 0; font-size: 1.6rem; }
-        header p { margin: 4px 0 0; }
-
-        /* ฟอร์ม 2 คอลัมน์ */
-        form {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px 20px;
-            padding: 22px 28px;
-        }
-        .field { min-width: 0; }
-        .full { grid-column: 1 / -1; }
-        .title { display: block; margin-bottom: 6px; font-weight: 700; }
-
-        /* ช่องกรอก */
-        input, textarea { font: inherit; accent-color: var(--main); }
-
-        input[type="text"], input[type="date"], input[type="number"],
-        input[type="file"], input[type="color"], textarea {
-            width: 100%;
-            height: 44px;
-            padding: 8px 12px;
-            color: var(--text);
-            background: var(--field);
-            border: 1px solid var(--line);
-            border-radius: 10px;
-        }
-        textarea { height: 72px; resize: vertical; }
-        input[type="file"] { padding: 6px; }
-        input[type="color"] { padding: 4px; cursor: pointer; }
-
-        input::file-selector-button {
-            margin-right: 10px;
-            padding: 4px 12px;
-            font: inherit;
-            color: #ffffff;
-            background: #4f6b5f;
-            border: 0;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        input:focus-visible, textarea:focus-visible {
-            outline: 3px solid var(--main);
-            outline-offset: 1px;
-        }
-
-        /* ปุ่มตัวเลือก */
-        .options { display: flex; flex-wrap: wrap; gap: 8px; }
-        .options label {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            height: 44px;
-            padding: 0 12px;
-            background: var(--field);
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            cursor: pointer;
-        }
-        .options label:has(input:checked) {
-            border-color: var(--main);
-            box-shadow: inset 0 0 0 1px var(--main);
-        }
-
-        .consent { display: flex; justify-content: center; align-items: center; gap: 8px; }
-
-        /* ปุ่ม Reset / Submit */
-        .actions { display: flex; justify-content: center; gap: 12px; }
-        .actions input {
-            min-width: 140px;
-            height: 46px;
-            font-weight: 700;
-            border-radius: 999px;
-            cursor: pointer;
-        }
-        input[type="submit"] {
-            border: 0;
-            color: #ffffff;
-            background: #4f6b5f;
-        }
-        input[type="reset"] {
-            border: 2px solid var(--main);
-            color: var(--main);
-            background: transparent;
-        }
-        .actions input:hover { filter: brightness(1.12); }
-
-        /* จอมือถือ: เหลือคอลัมน์เดียว */
-        @media (max-width: 600px) {
-            form { grid-template-columns: 1fr; padding: 20px; }
-        }
-    </style>
 </head>
+
 <body>
-    <main class="card">
-        <header>
-            <h1>Workshop #HTML - FORM</h1>
-            <p>กรอกข้อมูลของคุณ ช่องที่มี * จำเป็นต้องกรอก</p>
-        </header>
-
-        <form action="#" method="get">
-            <div class="field">
-                <label class="title" for="fname">ชื่อ *</label>
-                <input type="text" id="fname" name="fname" placeholder="เช่น สมชาย" required>
+    <div class="container mt-9">
+        <div class="row">
+            <div class="col-2"></div>
+            <div class="col">
+                <form action="#" method="get" data-bs-validate novalidate>
+                    <div class="row">
+                        <div class="sm:col-6 mb-4">
+                            <label for="firstName" class="form-label">ชื่อ</label>
+                            <input type="text" class="form-control" id="fname" name="fname" placeholder=""
+                                value="" required="">
+                            <div class="invalid-feedback">
+                                โปรดระบุชื่อ
+                            </div>
+                        </div>
+                        <div class="sm:col-6  mb-4">
+                            <label for="lname" class="form-label">นามสกุล</label>
+                            <input type="text" class="form-control" id="lname" name="lname" placeholder=""
+                                value="" required="">
+                            <div class="invalid-feedback">
+                                โปรดระบุนามสกุล
+                            </div>
+                        </div>
+                        <div class="sm:col-6 mb-4">
+                            <label for="dob" class="form-label">วัน/เดือน/ปีเกิด</label>
+                            <input type="date" class="form-control" id="dob" name="dob" required />
+                            <div class="invalid-feedback">
+                                โปรดระบุ วัน/เดือน/ปีเกิด
+                            </div>
+                        </div>
+                        <div class="sm:col-6 mb-4">
+                            <label for="age" class="form-label">อายุ</label>
+                            <input type="number"  class="form-control" id="age" name="age" />
+                        </div>
+                        <div class="col-12 mb-4">
+                            <label class="form-label" >เพศ</label>
+                            <div class="form-field">
+                                <input id="radio-m" name="gender" type="radio" class="radio" required="">
+                                <label for="radio-m">ชาย</label>
+                            </div>
+                            <div class="form-field">
+                                <input id="radio-f" name="gender" type="radio" class="radio" required="">
+                                <label for="radio-f">หญิง</label>
+                            </div>
+                        </div>
+                        <div class="col-12 mb-4">
+                            <label class="form-label" >รูป</label>
+                            <div class="input-group mb-3">
+                                <label class="input-group-text" for="picture">Upload</label>
+                                <input type="file" class="form-control" name="picture" id="picture">
+                            </div>
+                        </div>
+                        <div class="col-12 mb-4">
+                            <label class="form-label">ที่อยู่</label>
+                            <textarea class="form-control" name="address" id="address" rows="5"></textarea>
+                        </div>
+                        <div class="col-12 mb-4">
+                            <label class="form-label">สีที่ชอบ</label>
+                            <select name="mycolor" id="mycolor" class="form-control">
+                                <option>สีแดง</option>
+                                <option>สีน้ำเงิน</option>
+                                <option>สีเหลือง</option>
+                                <option>สีเขียว</option>
+                            </select>
+                        </div>
+                        <div class="col-12 mb-4">
+                            <label class="form-label">แนวเพลงที่ชอบ
+                            <div class="form-field">
+                                <input type="radio"  class="radio" id="radio-s1" value="s1" name="song"required="" />
+                                <label for="radio-s1">เพื่อชีวิต</label>
+                            </div>
+                            <div class="form-field">
+                                <input type="radio"  class="radio" id="radio-s2" value="s2" name="song"required="" />
+                                <label for="radio-s1">ลูกทุ่ง</label>
+                            </div>
+                            <div class="form-field">
+                                <input type="radio"  class="radio" id="radio-s3" value="s3" name="song"required="" />
+                                <label for="radio-s1">อื่นๆ</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-field">
+                                <input type="checkbox" id="consent" name="consent" class="check">
+                                <label for="consent">ยินยอมให้เก็บข้อมูล</label>
+                            </div>
+                        </div>
+                        <hr class="my-4">
+                        <div class="col-12 mb-9 ">
+                            <div class="d-flex justify-content-between">
+                            <input type="reset" class="btn-outline theme-secondary">
+                            <input type="Submit" class="btn-solid theme-success">
+                            </div>
+                        </div>
+                    </div>
+                </form>
             </div>
-            <div class="field">
-                <label class="title" for="lname">นามสกุล *</label>
-                <input type="text" id="lname" name="lname" placeholder="เช่น ใจดี" required>
-            </div>
-
-            <div class="field">
-                <label class="title" for="birthdate">วัน/เดือน/ปีเกิด</label>
-                <input type="date" id="birthdate" name="birthdate">
-            </div>
-            <div class="field">
-                <label class="title" for="age">อายุ</label>
-                <input type="number" id="age" name="age" min="0" max="120">
-            </div>
-
-            <div class="field">
-                <span class="title">เพศ</span>
-                <div class="options">
-                    <label><input type="radio" name="gender" value="male"> ชาย</label>
-                    <label><input type="radio" name="gender" value="female"> หญิง</label>
-                </div>
-            </div>
-            <div class="field">
-                <label class="title" for="photo">รูป</label>
-                <input type="file" id="photo" name="photo" accept="image/*">
-            </div>
-
-            <div class="field full">
-                <label class="title" for="address">ที่อยู่</label>
-                <textarea id="address" name="address"></textarea>
-            </div>
-
-            <div class="field">
-                <label class="title" for="color">สีที่ชอบ</label>
-                <input type="color" id="color" name="color" value="#ff0000">
-            </div>
-            <div class="field">
-                <span class="title">แนวเพลงที่ชอบ</span>
-                <div class="options">
-                    <label><input type="radio" name="music" value="life"> เพื่อชีวิต</label>
-                    <label><input type="radio" name="music" value="country"> ลูกทุ่ง</label>
-                    <label><input type="radio" name="music" value="other"> อื่นๆ</label>
-                </div>
-            </div>
-
-            <label class="consent full">
-                <input type="checkbox" name="consent" required> ยินยอมให้เก็บข้อมูล *
-            </label>
-
-            <div class="actions full">
-                <input type="reset" value="Reset">
-                <input type="submit" value="Submit">
-            </div>
-        </form>
-    </main>
+            <div class="col-2"></div>
+        </div>
+    </div>
 </body>
+
 </html>

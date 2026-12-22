@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title> Workshop #HTML - FORM</title>
+        <title> </title>
     </head>
         <body>
             <table>
                 <thead>
                 <tr>
                     <th colspan = "2">
-                        <h1>Workshop #HTML - FORM</h1>
+                        <h1>สวัสดีครับ</h1>
+                        <p>ผมนายณัฐวุฒิ จำนงค์พรต</p>
+                        <p>รหัสนิสิต 68160099</p>
                     </th>
                 </tr>
                 </thead>
